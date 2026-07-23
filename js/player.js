@@ -55,6 +55,10 @@ function playSong(){
 
     isPlaying = true;
 
+    if(typeof addRecentSong === "function"){
+        addRecentSong(songs[currentSong].id);
+    }
+
     playPauseBtn.innerHTML =
     '<i class="fa-solid fa-pause"></i>';
 
