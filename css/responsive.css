@@ -1,0 +1,153 @@
+/* ==========================
+   Laptop
+========================== */
+
+@media(max-width:1200px){
+
+    .song-grid{
+
+        grid-template-columns:repeat(3,1fr);
+
+    }
+
+}
+
+
+/* ==========================
+   Tablet
+========================== */
+
+@media(max-width:992px){
+
+    .sidebar{
+
+        width:220px;
+
+    }
+
+    .content{
+
+        margin-left:220px;
+
+    }
+
+    .music-player{
+
+        left:220px;
+
+        width:calc(100% - 220px);
+
+    }
+
+    .hero-banner{
+
+        flex-direction:column;
+
+        text-align:center;
+
+        gap:30px;
+
+    }
+
+    .hero-left{
+
+        width:100%;
+
+    }
+
+    .song-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .search-box{
+
+        width:300px;
+
+    }
+
+}
+
+
+/* ==========================
+   Mobile
+========================== */
+
+@media(max-width:768px){
+
+    .sidebar{
+
+        position:relative;
+
+        width:100%;
+
+        height:auto;
+
+    }
+
+    .main-container{
+
+        flex-direction:column;
+
+    }
+
+    .content{
+
+        margin-left:0;
+
+        width:100%;
+
+        padding:20px;
+
+    }
+
+    .top-header{
+
+        flex-direction:column;
+
+        gap:20px;
+
+    }
+
+    .search-box{
+
+        width:100%;
+
+    }
+
+    .song-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .playlist-box{
+
+        flex-direction:column;
+
+    }
+
+    .music-player{
+
+        position:relative;
+
+        left:0;
+
+        width:100%;
+
+        flex-direction:column;
+
+        gap:20px;
+
+        padding:20px;
+
+    }
+
+    .progress-container input{
+
+        width:220px;
+
+    }
+
+}

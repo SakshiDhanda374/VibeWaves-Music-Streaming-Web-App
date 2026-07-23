@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VibeWaves | Home</title>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/home.css">
+
+    <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- ==========================
+            Sidebar
+    =========================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-headphones"></i>
+
+            <h2>VibeWaves</h2>
+
+        </div>
+
+        <ul class="sidebar-menu">
+
+            <!-- Home -->
+
+            <li class="menu-item">
+
+                <div class="menu-title">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <span>Home</span>
+
+                    <i class="fa-solid fa-chevron-down arrow"></i>
+
+                </div>
+
+                <ul class="submenu">
+
+                    <li><a href="#trending">Trending Songs</a></li>
+
+                    <li><a href="#recommended">Recommended For You</a></li>
+
+                    <li><a href="#bollywood">Bollywood Songs</a></li>
+
+                    <li><a href="#melody">Melody Songs</a></li>
+
+                    <li><a href="#new-releases">New Releases</a></li>
+
+                </ul>
+
+            </li>
+
+            <!-- Favorites -->
+
+            <li class="menu-item">
+
+                <div class="menu-title">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                    <span>Favorites</span>
+
+                    <i class="fa-solid fa-chevron-down arrow"></i>
+
+                </div>
+
+                <ul class="submenu" id="favoriteList">
+
+                </ul>
+
+            </li>
+
+            <!-- Recently Played -->
+
+            <li class="menu-item">
+
+                <div class="menu-title">
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                    <span>Recently Played</span>
+
+                    <i class="fa-solid fa-chevron-down arrow"></i>
+
+                </div>
+
+                <ul class="submenu" id="recentList">
+
+                </ul>
+
+            </li>
+
+            <!-- Playlists -->
+
+            <li class="menu-item">
+
+                <div class="menu-title">
+
+                    <i class="fa-solid fa-list"></i>
+
+                    <span>Playlists</span>
+
+                    <i class="fa-solid fa-chevron-down arrow"></i>
+
+                </div>
+
+                <ul class="submenu" id="playlistList">
+
+                </ul>
+
+            </li>
+
+            <!-- Settings -->
+
+            <li class="menu-item">
+
+                <div class="menu-title">
+
+                    <i class="fa-solid fa-gear"></i>
+
+                    <span>Settings</span>
+
+                    <i class="fa-solid fa-chevron-down arrow"></i>
+
+                </div>
+
+                <ul class="submenu">
+
+                    <li id="userName">Username</li>
+
+                    <li id="userEmail">Email</li>
+
+                    <li>
+
+                        <button id="logoutBtn">
+
+                            Logout
+
+                        </button>
+
+                    </li>
+
+                </ul>
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- ==========================
+            Main Content
+    =========================== -->
+
+    <main class="content">
+
+        <!-- Header -->
+
+        <header class="top-header">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                type="text"
+                id="searchInput"
+                placeholder="Search songs...">
+
+            </div>
+
+            <div class="profile">
+
+                <i class="fa-solid fa-circle-user"></i>
+
+                <span id="profileName">
+
+                    User
+
+                </span>
+
+            </div>
+
+        </header>
+                <!-- ==========================
+                Hero Banner
+        =========================== -->
+
+        <section class="hero-banner">
+
+            <div class="hero-left">
+
+                <span class="hero-tag">
+
+                    <i class="fa-solid fa-music"></i>
+
+                        Welcome to VibeWaves
+
+                </span>
+                <h1>
+
+                    Welcome,
+
+                    <span id="welcomeUser">
+
+                        User
+
+                    </span>
+
+                </h1>
+
+                <p>
+
+                    Discover trending songs,
+                    create playlists,
+                    save favourites
+                    and enjoy unlimited music.
+
+                </p>
+
+            </div>
+
+            <div class="hero-right">
+
+                <img
+                src="images/hero-banner.png"
+                alt="Hero Banner">
+
+            </div>
+
+        </section>
+
+        <!-- ==========================
+                Trending Songs
+        =========================== -->
+
+        <section
+        class="song-section"
+        id="trending">
+
+            <h2>
+
+                Trending Songs
+
+            </h2>
+
+            <div class="song-grid">
+
+                <!-- Card 1 -->
+
+                <div class="song-card" data-id="1">
+
+                    <img
+                    src="images/album1.png"
+                    alt="Album">
+
+                    <h3>Perfect</h3>
+
+                    <p>Ed Sheeran</p>
+
+                    <div class="card-buttons">
+
+                        <button class="favorite-btn" data-id="1">
+
+                            <i class="fa-regular fa-heart"></i>
+
+                        </button>
+
+                        <button class="play-btn" data-id="1">
+
+                            <i class="fa-solid fa-play"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Card 2 -->
+
+                <div class="song-card" data-id="2">
+
+                    <img
+                    src="images/album2.png"
+                    alt="Album">
+
+                    <h3>Blinding Lights</h3>
+
+                    <p>The Weeknd</p>
+
+                    <div class="card-buttons">
+
+                        <button class="favorite-btn" data-id="2">
+
+                            <i class="fa-regular fa-heart"></i>
+
+                        </button>
+
+                        <button class="play-btn" data-id="2">
+
+                            <i class="fa-solid fa-play"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Card 3 -->
+
+                <div class="song-card" data-id="3">
+
+                    <img
+                    src="images/album3.png"
+                    alt="Album">
+
+                    <h3>Kesariya</h3>
+
+                    <p>Arijit Singh</p>
+
+                    <div class="card-buttons">
+
+                        <button class="favorite-btn" data-id="3">
+
+                            <i class="fa-regular fa-heart"></i>
+
+                        </button>
+
+                        <button class="play-btn" data-id="3">
+
+                            <i class="fa-solid fa-play"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Card 4 -->
+
+                <div class="song-card" data-id="4">
+
+                    <img
+                    src="images/album4.png"
+                    alt="Album">
+
+                    <h3>Levitating</h3>
+
+                    <p>Dua Lipa</p>
+
+                    <div class="card-buttons">
+
+                        <button class="favorite-btn" data-id="4">
+
+                            <i class="fa-regular fa-heart"></i>
+
+                        </button>
+
+                        <button class="play-btn" data-id="4">
+
+                            <i class="fa-solid fa-play"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+                <!-- ==========================
+                Recommended For You
+        =========================== -->
+
+        <section
+        class="song-section"
+        id="recommended">
+
+            <h2>
+
+                Recommended For You
+
+            </h2>
+
+            <div class="song-grid">
+
+                <!-- Card 1 -->
+
+                <div class="song-card" data-id="5">
+
+                    <img src="images/album5.png" alt="Album">
+
+                    <h3>Golden Hour</h3>
+
+                    <p>JVKE</p>
+
+                    <div class="card-buttons">
+
+                        <button class="favorite-btn" data-id="5">
+
+                            <i class="fa-regular fa-heart"></i>
+
+                        </button>
+
+                        <button class="play-btn" data-id="5">
+
+                            <i class="fa-solid fa-play"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Card 2 -->
+
+                <div class="song-card" data-id="6">
+
+                    <img src="images/album6.png" alt="Album">
+
+                    <h3>Night Changes</h3>
+
+                    <p>One Direction</p>
+
+                    <div class="card-buttons">
+
+                        <button class="favorite-btn" data-id="6">
+
+                            <i class="fa-regular fa-heart"></i>
+
+                        </button>
+
+                        <button class="play-btn" data-id="6">
+
+                            <i class="fa-solid fa-play"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Card 3 -->
+
+                <div class="song-card" data-id="7">
+
+                    <img src="images/album7.png" alt="Album">
+
+                    <h3>Until I Found You</h3>
+
+                    <p>Stephen Sanchez</p>
+
+                    <div class="card-buttons">
+
+                        <button class="favorite-btn" data-id="7">
+
+                            <i class="fa-regular fa-heart"></i>
+
+                        </button>
+
+                        <button class="play-btn" data-id="7">
+
+                            <i class="fa-solid fa-play"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Card 4 -->
+
+                <div class="song-card" data-id="8">
+
+                    <img src="images/album8.png" alt="Album">
+
+                    <h3>Heat Waves</h3>
+
+                    <p>Glass Animals</p>
+
+                    <div class="card-buttons">
+
+                        <button class="favorite-btn" data-id="8">
+
+                            <i class="fa-regular fa-heart"></i>
+
+                        </button>
+
+                        <button class="play-btn" data-id="8">
+
+                            <i class="fa-solid fa-play"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================
+                Bollywood Songs
+        =========================== -->
+
+        <section
+        class="song-section"
+        id="bollywood">
+
+            <h2>
+
+                Bollywood Songs
+
+            </h2>
+
+            <div class="song-grid">
+
+                <!-- Card 1 -->
+
+                <div class="song-card" data-id="9">
+
+                    <img src="images/album9.png" alt="Album">
+
+                    <h3>Apna Bana Le</h3>
+
+                    <p>Arijit Singh</p>
+
+                    <div class="card-buttons">
+
+                        <button class="favorite-btn" data-id="9">
+
+                            <i class="fa-regular fa-heart"></i>
+
+                        </button>
+
+                        <button class="play-btn" data-id="9">
+
+                            <i class="fa-solid fa-play"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Card 2 -->
+
+                <div class="song-card" data-id="10">
+
+                    <img src="images/album10.png" alt="Album">
+
+                    <h3>Raatan Lambiyan</h3>
+
+                    <p>Jubin Nautiyal</p>
+
+                    <div class="card-buttons">
+
+                        <button class="favorite-btn" data-id="10">
+
+                            <i class="fa-regular fa-heart"></i>
+
+                        </button>
+
+                        <button class="play-btn" data-id="10">
+
+                            <i class="fa-solid fa-play"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Card 3 -->
+
+                <div class="song-card" data-id="11">
+
+                    <img src="images/album11.png" alt="Album">
+
+                    <h3>Manwa Laage</h3>
+
+                    <p>Shreya Ghosal</p>
+
+                    <div class="card-buttons">
+
+                        <button class="favorite-btn" data-id="11">
+
+                            <i class="fa-regular fa-heart"></i>
+
+                        </button>
+
+                        <button class="play-btn" data-id="11">
+
+                            <i class="fa-solid fa-play"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Card 4 -->
+
+                <div class="song-card" data-id="12">
+
+                    <img src="images/album12.png" alt="Album">
+
+                    <h3>Dil Diya Gallan</h3>
+
+                    <p>Atif Aslam</p>
+
+                    <div class="card-buttons">
+
+                        <button class="favorite-btn" data-id="12">
+
+                            <i class="fa-regular fa-heart"></i>
+
+                        </button>
+
+                        <button class="play-btn" data-id="12">
+
+                            <i class="fa-solid fa-play"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+                <!-- ==========================
+                Melody Songs
+        =========================== -->
+
+        <section
+        class="song-section"
+        id="melody">
+
+            <h2>Melody Songs</h2>
+
+            <div class="song-grid">
+
+                <!-- Card 1 -->
+
+                <div class="song-card" data-id="13">
+
+                    <img src="images/album13.png" alt="Album">
+
+                    <h3>Photograph</h3>
+
+                    <p>Ed Sheeran</p>
+
+                    <div class="card-buttons">
+
+                        <button class="favorite-btn" data-id="13">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                        <button class="play-btn" data-id="13">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Card 2 -->
+
+                <div class="song-card" data-id="14">
+
+                    <img src="images/album1.png" alt="Album">
+
+                    <h3>Perfect</h3>
+
+                    <p>Ed Sheeran</p>
+
+                    <div class="card-buttons">
+
+                        <button class="favorite-btn" data-id="14">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                        <button class="play-btn" data-id="14">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Card 3 -->
+
+                <div class="song-card" data-id="15">
+
+                    <img src="images/album5.png" alt="Album">
+
+                    <h3>Golden Hour</h3>
+
+                    <p>JVKE</p>
+
+                    <div class="card-buttons">
+
+                        <button class="favorite-btn" data-id="15">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                        <button class="play-btn" data-id="15">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Card 4 -->
+
+                <div class="song-card" data-id="16">
+
+                    <img src="images/album7.png" alt="Album">
+
+                    <h3>Until I Found You</h3>
+
+                    <p>Stephen Sanchez</p>
+
+                    <div class="card-buttons">
+
+                        <button class="favorite-btn" data-id="16">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                        <button class="play-btn" data-id="16">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================
+                New Releases
+        =========================== -->
+
+        <section
+        class="song-section"
+        id="new-releases">
+
+            <h2>New Releases</h2>
+
+            <div class="song-grid">
+
+                <!-- Card 1 -->
+
+                <div class="song-card" data-id="17">
+
+                    <img src="images/album14.png" alt="Album">
+
+                    <h3>Espresso</h3>
+
+                    <p>Sabrina Carpenter</p>
+
+                    <div class="card-buttons">
+
+                        <button class="favorite-btn" data-id="17">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                        <button class="play-btn" data-id="17">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Card 2 -->
+
+                <div class="song-card" data-id="18">
+
+                    <img src="images/album15.png" alt="Album">
+
+                    <h3>Beautiful Things</h3>
+
+                    <p>Benson Boone</p>
+
+                    <div class="card-buttons">
+
+                        <button class="favorite-btn" data-id="18">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                        <button class="play-btn" data-id="18">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Card 3 -->
+
+                <div class="song-card" data-id="19">
+
+                    <img src="images/album16.png" alt="Album">
+
+                    <h3>Birds Of A Feather</h3>
+
+                    <p>Billie Eilish</p>
+
+                    <div class="card-buttons">
+
+                        <button class="favorite-btn" data-id="19">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                        <button class="play-btn" data-id="19">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Card 4 -->
+
+                <div class="song-card" data-id="20">
+
+                    <img src="images/album17.png" alt="Album">
+
+                    <h3>Die With A Smile</h3>
+
+                    <p>Lady Gaga & Bruno Mars</p>
+
+                    <div class="card-buttons">
+
+                        <button class="favorite-btn" data-id="20">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                        <button class="play-btn" data-id="20">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================
+                Create Playlist
+        =========================== -->
+
+        <section class="playlist-section">
+
+    <h2>Create Playlist</h2>
+
+    <div class="playlist-box">
+
+        <input
+            type="text"
+            id="playlistName"
+            placeholder="Enter Playlist Name">
+
+        <div class="custom-dropdown">
+
+            <div id="dropdownBtn" class="dropdown-btn">
+
+                Select Songs
+
+                <span class="dropdown-arrow">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </span>
+
+            </div>
+
+            <div id="songCheckboxList" class="dropdown-content">
+
+            </div>
+
+        </div>
+
+        <button id="createPlaylistBtn">
+
+            Create Playlist
+
+        </button>
+
+    </div>
+
+</section>
+                <!-- ==========================
+                Footer Music Player
+        =========================== -->
+
+        <footer class="music-player">
+
+            <div class="player-left">
+
+                <img
+                    src="images/album1.png"
+                    alt="Now Playing"
+                    id="playerCover">
+
+                <div class="song-info">
+
+                    <h4 id="playerTitle">
+
+                        No Song Playing
+
+                    </h4>
+
+                    <p id="playerArtist">
+
+                        Select a song
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="player-center">
+
+                <div class="controls">
+
+                    <button id="prevBtn">
+
+                        <i class="fa-solid fa-backward-step"></i>
+
+                    </button>
+
+                    <button id="playPauseBtn">
+
+                        <i class="fa-solid fa-play"></i>
+
+                    </button>
+
+                    <button id="nextBtn">
+
+                        <i class="fa-solid fa-forward-step"></i>
+
+                    </button>
+
+                </div>
+
+                <div class="progress-container">
+
+                    <span id="currentTime">
+
+                        00:00
+
+                    </span>
+
+                    <input
+                        type="range"
+                        id="progressBar"
+                        value="0"
+                        min="0"
+                        max="100">
+
+                    <span id="duration">
+
+                        00:00
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="player-right">
+
+                <i class="fa-solid fa-volume-high"></i>
+
+                <input
+                    type="range"
+                    id="volumeSlider"
+                    min="0"
+                    max="100"
+                    value="100">
+
+            </div>
+
+            <audio id="audioPlayer"></audio>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- ==========================
+        JavaScript Files
+========================== -->
+
+<script src="js/songs.js"></script>
+
+<script src="js/player.js"></script>
+
+<script src="js/home.js"></script>
+
+</body>
+
+</html>
