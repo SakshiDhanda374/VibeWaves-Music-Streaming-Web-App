@@ -1,136 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
 
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>VibeWaves | Sign Up</title>
 
     <!-- Google Font -->
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
 
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Font Awesome -->
 
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
 
     <!-- CSS -->
 
-    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
 
-</head>
-
-<body>
-
-<div class="auth-container">
-
-    <div class="auth-card">
-
+  <body>
+    <div class="auth-container">
+      <div class="auth-card">
         <div class="logo">
+          <i class="fa-solid fa-headphones"></i>
 
-            <i class="fa-solid fa-headphones"></i>
-
-            <h2>VibeWaves</h2>
-
+          <h2>VibeWaves</h2>
         </div>
 
         <h1>Create Account</h1>
 
-        <p>
-
-            Join VibeWaves and start your music journey.
-
-        </p>
+        <p>Join VibeWaves and start your music journey.</p>
 
         <form id="signupForm">
+          <div class="input-box">
+            <i class="fa-solid fa-user"></i>
 
-            <div class="input-box">
+            <input type="text" id="username" placeholder="Username" required />
+          </div>
 
-                <i class="fa-solid fa-user"></i>
+          <div class="input-box">
+            <i class="fa-solid fa-envelope"></i>
 
-                <input
-                type="text"
-                id="username"
-                placeholder="Username"
-                required>
+            <input
+              type="email"
+              id="email"
+              placeholder="Email Address"
+              required
+            />
+          </div>
 
-            </div>
+          <div class="input-box">
+            <i class="fa-solid fa-lock"></i>
 
-            <div class="input-box">
+            <input
+              type="password"
+              id="password"
+              placeholder="Password"
+              required
+            />
+          </div>
 
-                <i class="fa-solid fa-envelope"></i>
+          <div class="input-box">
+            <i class="fa-solid fa-lock"></i>
 
-                <input
-                type="email"
-                id="email"
-                placeholder="Email Address"
-                required>
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Confirm Password"
+              required
+            />
+          </div>
 
-            </div>
+          <button type="submit" class="auth-btn">Create Account</button>
+          <p class="auth-link">
+            Already have an account?
 
-            <div class="input-box">
-
-                <i class="fa-solid fa-lock"></i>
-
-                <input
-                type="password"
-                id="password"
-                placeholder="Password"
-                required>
-
-            </div>
-
-            <div class="input-box">
-
-                <i class="fa-solid fa-lock"></i>
-
-                <input
-                type="password"
-                id="confirmPassword"
-                placeholder="Confirm Password"
-                required>
-
-            </div>
-
-            <button
-            type="submit"
-            class="auth-btn">
-
-                Create Account
-
-            </button>
-                        <p class="auth-link">
-
-                Already have an account?
-
-                <a href="login.html">
-
-                    Login
-
-                </a>
-
-            </p>
-
+            <a href="login.html"> Login </a>
+          </p>
         </form>
-
+      </div>
     </div>
 
-</div>
+    <!-- JavaScript-->
 
-<!-- ==========================
-        JavaScript
-========================== -->
-
-<script src="js/auth.js"></script>
-
-</body>
-
+    <script src="js/auth.js"></script>
+  </body>
 </html>

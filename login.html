@@ -1,124 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
 
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>VibeWaves | Login</title>
 
     <!-- Google Font -->
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
 
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Font Awesome -->
 
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
 
     <!-- CSS -->
 
-    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
 
-</head>
-
-<body>
-
-<div class="auth-container">
-
-    <div class="auth-card">
-
+  <body>
+    <div class="auth-container">
+      <div class="auth-card">
         <div class="logo">
+          <i class="fa-solid fa-headphones"></i>
 
-            <i class="fa-solid fa-headphones"></i>
-
-            <h2>VibeWaves</h2>
-
+          <h2>VibeWaves</h2>
         </div>
 
         <h1>Welcome Back</h1>
 
-        <p>
-
-            Login to continue your music journey.
-
-        </p>
+        <p>Login to continue your music journey.</p>
 
         <form id="loginForm">
+          <div class="input-box">
+            <i class="fa-solid fa-envelope"></i>
 
-            <div class="input-box">
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="Email Address"
+              required
+            />
+          </div>
 
-                <i class="fa-solid fa-envelope"></i>
+          <div class="input-box">
+            <i class="fa-solid fa-lock"></i>
 
-                <input
-                type="email"
-                id="loginEmail"
-                placeholder="Email Address"
-                required>
+            <input
+              type="password"
+              id="loginPassword"
+              placeholder="Password"
+              required
+            />
+          </div>
 
-            </div>
+          <div class="remember-box">
+            <label>
+              <input type="checkbox" />
 
-            <div class="input-box">
+              Remember Me
+            </label>
+          </div>
 
-                <i class="fa-solid fa-lock"></i>
+          <button type="submit" class="auth-btn">Login</button>
+          <p class="auth-link">
+            Don't have an account?
 
-                <input
-                type="password"
-                id="loginPassword"
-                placeholder="Password"
-                required>
-
-            </div>
-
-            <div class="remember-box">
-
-                <label>
-
-                    <input type="checkbox">
-
-                    Remember Me
-
-                </label>
-
-            </div>
-
-            <button
-            type="submit"
-            class="auth-btn">
-
-                Login
-
-            </button>
-                        <p class="auth-link">
-
-                Don't have an account?
-
-                <a href="signup.html">
-
-                    Sign Up
-
-                </a>
-
-            </p>
-
+            <a href="signup.html"> Sign Up </a>
+          </p>
         </form>
-
+      </div>
     </div>
 
-</div>
+    <!-- JavaScript -->
 
-<!-- ==========================
-        JavaScript
-========================== -->
-
-<script src="js/auth.js"></script>
-
-</body>
-
+    <script src="js/auth.js"></script>
+  </body>
 </html>

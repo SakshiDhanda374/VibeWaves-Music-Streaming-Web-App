@@ -5,67 +5,55 @@
 const signupForm = document.getElementById("signupForm");
 
 if (signupForm) {
+  signupForm.addEventListener("submit", function (e) {
+    e.preventDefault();
 
-    signupForm.addEventListener("submit", function (e) {
+    const username = document.getElementById("username").value.trim();
 
-        e.preventDefault();
+    const email = document.getElementById("email").value.trim();
 
-        const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
 
-        const email = document.getElementById("email").value.trim();
+    const confirmPassword = document.getElementById("confirmPassword").value;
 
-        const password = document.getElementById("password").value;
+    if (username.length < 3) {
+      alert("Username must be at least 3 characters.");
 
-        const confirmPassword = document.getElementById("confirmPassword").value;
+      return;
+    }
 
-        if (username.length < 3) {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-            alert("Username must be at least 3 characters.");
+    if (!emailPattern.test(email)) {
+      alert("Please enter a valid email address.");
 
-            return;
+      return;
+    }
 
-        }
+    if (password.length < 6) {
+      alert("Password must be at least 6 characters.");
 
-        if (!email.includes("@")) {
+      return;
+    }
 
-            alert("Enter a valid email.");
+    if (password !== confirmPassword) {
+      alert("Passwords do not match.");
 
-            return;
+      return;
+    }
 
-        }
+    const user = {
+      username: username,
+      email: email,
+      password: password,
+    };
 
-        if (password.length < 6) {
+    localStorage.setItem("vibewavesUser", JSON.stringify(user));
 
-            alert("Password must be at least 6 characters.");
+    alert("Account Created Successfully!");
 
-            return;
-
-        }
-
-        if (password !== confirmPassword) {
-
-            alert("Passwords do not match.");
-
-            return;
-
-        }
-
-        const user = {
-
-            username: username,
-            email: email,
-            password: password
-
-        };
-
-        localStorage.setItem("vibewavesUser", JSON.stringify(user));
-
-        alert("Account Created Successfully!");
-
-        window.location.href = "login.html";
-
-    });
-
+    window.location.href = "login.html";
+  });
 }
 
 /* ==========================
@@ -75,45 +63,27 @@ if (signupForm) {
 const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
+  loginForm.addEventListener("submit", function (e) {
+    e.preventDefault();
 
-    loginForm.addEventListener("submit", function (e) {
+    const email = document.getElementById("loginEmail").value.trim();
 
-        e.preventDefault();
+    const password = document.getElementById("loginPassword").value;
 
-        const email = document.getElementById("loginEmail").value.trim();
+    const savedUser = JSON.parse(localStorage.getItem("vibewavesUser"));
 
-        const password = document.getElementById("loginPassword").value;
+    if (!savedUser) {
+      alert("No account found. Please Sign Up first.");
 
-        const savedUser = JSON.parse(localStorage.getItem("vibewavesUser"));
+      return;
+    }
 
-        if (!savedUser) {
+    if (email === savedUser.email && password === savedUser.password) {
+      alert("Login Successful!");
 
-            alert("No account found. Please Sign Up first.");
-
-            return;
-
-        }
-
-        if (
-
-            email === savedUser.email &&
-
-            password === savedUser.password
-
-        ) {
-
-            alert("Login Successful!");
-
-            window.location.href = "home.html";
-
-        }
-
-        else {
-
-            alert("Invalid Email or Password!");
-
-        }
-
-    });
-
+      window.location.href = "home.html";
+    } else {
+      alert("Invalid Email or Password!");
+    }
+  });
 }

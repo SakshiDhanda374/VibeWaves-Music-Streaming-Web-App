@@ -2,186 +2,186 @@
    Google Font
 ========================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 
 /* ==========================
    Reset
 ========================== */
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-body{
-    font-family:'Poppins',sans-serif;
-    background:#0F172A;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    min-height:100vh;
-    padding:20px;
-    color:#FFFFFF;
+body {
+  font-family: "Poppins", sans-serif;
+  background: #0f172a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  color: #ffffff;
 }
 
 /* ==========================
    Auth Container
 ========================== */
 
-.auth-container{
-    width:100%;
-    display:flex;
-    justify-content:center;
-    align-items:center;
+.auth-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 /* ==========================
    Auth Card
 ========================== */
 
-.auth-card{
-    width:100%;
-    max-width:450px;
-    background:#1E293B;
-    border:1px solid #334155;
-    border-radius:20px;
-    padding:40px;
-    box-shadow:0 15px 40px rgba(0,0,0,0.30);
+.auth-card {
+  width: 100%;
+  max-width: 450px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
 }
 
 /* ==========================
    Logo
 ========================== */
 
-.logo{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:12px;
-    margin-bottom:25px;
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 25px;
 }
 
-.logo i{
-    font-size:34px;
-    color:#8B5CF6;
+.logo i {
+  font-size: 34px;
+  color: #8b5cf6;
 }
 
-.logo h2{
-    font-size:30px;
-    font-weight:700;
+.logo h2 {
+  font-size: 30px;
+  font-weight: 700;
 }
 
 /* ==========================
    Heading
 ========================== */
 
-.auth-card h1{
-    text-align:center;
-    font-size:34px;
-    margin-bottom:10px;
+.auth-card h1 {
+  text-align: center;
+  font-size: 34px;
+  margin-bottom: 10px;
 }
 
-.auth-card p{
-    text-align:center;
-    color:#CBD5E1;
-    margin-bottom:30px;
-    line-height:1.6;
+.auth-card p {
+  text-align: center;
+  color: #cbd5e1;
+  margin-bottom: 30px;
+  line-height: 1.6;
 }
 /* ==========================
    Form
 ========================== */
 
-form{
-    width:100%;
+form {
+  width: 100%;
 }
 
 /* ==========================
    Input Box
 ========================== */
 
-.input-box{
-    width:100%;
-    display:flex;
-    align-items:center;
-    gap:12px;
-    background:#0F172A;
-    border:1px solid #334155;
-    border-radius:12px;
-    padding:15px 18px;
-    margin-bottom:20px;
-    transition:0.3s;
+.input-box {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 15px 18px;
+  margin-bottom: 20px;
+  transition: 0.3s;
 }
 
 .input-box:hover,
-.input-box:focus-within{
-    border-color:#8B5CF6;
-    box-shadow:0 0 15px rgba(139,92,246,0.20);
+.input-box:focus-within {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.2);
 }
 
-.input-box i{
-    font-size:18px;
-    color:#8B5CF6;
+.input-box i {
+  font-size: 18px;
+  color: #8b5cf6;
 }
 
-.input-box input{
-    width:100%;
-    background:transparent;
-    border:none;
-    outline:none;
-    color:#FFFFFF;
-    font-size:16px;
-    font-family:'Poppins',sans-serif;
+.input-box input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 16px;
+  font-family: "Poppins", sans-serif;
 }
 
-.input-box input::placeholder{
-    color:#94A3B8;
+.input-box input::placeholder {
+  color: #94a3b8;
 }
 
 /* ==========================
    Button
 ========================== */
 
-.auth-btn{
-    width:100%;
-    padding:15px;
-    margin-top:10px;
-    background:#8B5CF6;
-    color:#FFFFFF;
-    border:none;
-    border-radius:12px;
-    font-size:17px;
-    font-weight:600;
-    font-family:'Poppins',sans-serif;
-    cursor:pointer;
-    transition:0.3s;
+.auth-btn {
+  width: 100%;
+  padding: 15px;
+  margin-top: 10px;
+  background: #8b5cf6;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
-.auth-btn:hover{
-    background:#7C3AED;
-    transform:translateY(-3px);
+.auth-btn:hover {
+  background: #7c3aed;
+  transform: translateY(-3px);
 }
 /* ==========================
    Auth Link
 ========================== */
 
-.auth-link{
-    margin-top:25px;
-    text-align:center;
-    font-size:15px;
-    color:#CBD5E1;
+.auth-link {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 15px;
+  color: #cbd5e1;
 }
 
-.auth-link a{
-    color:#8B5CF6;
-    text-decoration:none;
-    font-weight:600;
-    transition:0.3s;
+.auth-link a {
+  color: #8b5cf6;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
 }
 
-.auth-link a:hover{
-    color:#A78BFA;
-    text-decoration:underline;
+.auth-link a:hover {
+  color: #a78bfa;
+  text-decoration: underline;
 }
 
 /* ==========================
@@ -190,67 +190,63 @@ form{
 
 /* ---------- Tablet ---------- */
 
-@media (max-width:768px){
+@media (max-width: 768px) {
+  .auth-card {
+    max-width: 420px;
+    padding: 35px 25px;
+  }
 
-    .auth-card{
-        max-width:420px;
-        padding:35px 25px;
-    }
+  .logo h2 {
+    font-size: 26px;
+  }
 
-    .logo h2{
-        font-size:26px;
-    }
+  .auth-card h1 {
+    font-size: 30px;
+  }
 
-    .auth-card h1{
-        font-size:30px;
-    }
-
-    .auth-card p{
-        font-size:15px;
-    }
-
+  .auth-card p {
+    font-size: 15px;
+  }
 }
 
 /* ---------- Mobile ---------- */
 
-@media (max-width:480px){
+@media (max-width: 480px) {
+  body {
+    padding: 15px;
+  }
 
-    body{
-        padding:15px;
-    }
+  .auth-card {
+    padding: 30px 20px;
+    border-radius: 16px;
+  }
 
-    .auth-card{
-        padding:30px 20px;
-        border-radius:16px;
-    }
+  .logo i {
+    font-size: 28px;
+  }
 
-    .logo i{
-        font-size:28px;
-    }
+  .logo h2 {
+    font-size: 22px;
+  }
 
-    .logo h2{
-        font-size:22px;
-    }
+  .auth-card h1 {
+    font-size: 26px;
+  }
 
-    .auth-card h1{
-        font-size:26px;
-    }
+  .input-box {
+    padding: 14px 16px;
+  }
 
-    .input-box{
-        padding:14px 16px;
-    }
+  .input-box input {
+    font-size: 15px;
+  }
 
-    .input-box input{
-        font-size:15px;
-    }
+  .auth-btn {
+    padding: 14px;
+    font-size: 16px;
+  }
 
-    .auth-btn{
-        padding:14px;
-        font-size:16px;
-    }
-
-    .auth-link{
-        font-size:14px;
-    }
-
+  .auth-link {
+    font-size: 14px;
+  }
 }

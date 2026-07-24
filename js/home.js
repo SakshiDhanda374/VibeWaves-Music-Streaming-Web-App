@@ -4,10 +4,8 @@
 
 const user = JSON.parse(localStorage.getItem("vibewavesUser"));
 
-if(!user){
-
-    window.location.href = "login.html";
-
+if (!user) {
+  window.location.href = "login.html";
 }
 
 const profileName = document.getElementById("profileName");
@@ -20,25 +18,19 @@ welcomeUser.innerText = user.username;
 userName.innerText = "Username : " + user.username;
 userEmail.innerText = "Email : " + user.email;
 
-
 // ==========================
 // Sidebar Dropdown
 // ==========================
 
 const menuTitles = document.querySelectorAll(".menu-title");
 
-menuTitles.forEach(function(menu){
+menuTitles.forEach(function (menu) {
+  menu.addEventListener("click", function () {
+    const submenu = this.nextElementSibling;
 
-    menu.addEventListener("click",function(){
-
-        const submenu = this.nextElementSibling;
-
-        submenu.classList.toggle("show");
-
-    });
-
+    submenu.classList.toggle("show");
+  });
 });
-
 
 // ==========================
 // Logout
@@ -46,14 +38,11 @@ menuTitles.forEach(function(menu){
 
 const logoutBtn = document.getElementById("logoutBtn");
 
-logoutBtn.addEventListener("click",function(){
+logoutBtn.addEventListener("click", function () {
+  localStorage.removeItem("vibewavesUser");
 
-    localStorage.removeItem("vibewavesUser");
-
-    window.location.href = "login.html";
-
+  window.location.href = "login.html";
 });
-
 
 // ==========================
 // Elements
@@ -80,7 +69,6 @@ const dropdownContent = document.getElementById("songCheckboxList");
 const favoriteButtons = document.querySelectorAll(".favorite-btn");
 const songCards = document.querySelectorAll(".song-card");
 
-
 // ==========================
 // Arrays
 // ==========================
@@ -94,424 +82,326 @@ let playlists = JSON.parse(localStorage.getItem("playlists")) || [];
 // Search Songs
 // ==========================
 
-searchInput.addEventListener("keyup",function(){
+searchInput.addEventListener("keyup", function () {
+  const value = searchInput.value.toLowerCase();
 
-    const value = searchInput.value.toLowerCase();
+  songCards.forEach(function (card) {
+    const title = card.querySelector("h3").innerText.toLowerCase();
 
-    songCards.forEach(function(card){
+    const artist = card.querySelector("p").innerText.toLowerCase();
 
-        const title = card.querySelector("h3").innerText.toLowerCase();
-
-        const artist = card.querySelector("p").innerText.toLowerCase();
-
-        if(title.includes(value) || artist.includes(value)){
-
-            card.style.display = "block";
-
-        }
-
-        else{
-
-            card.style.display = "none";
-
-        }
-
-    });
-
+    if (title.includes(value) || artist.includes(value)) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
 });
-
 
 // ==========================
 // Show Favorites
 // ==========================
 
-function showFavorites(){
+function showFavorites() {
+  favoriteList.innerHTML = "";
 
-    favoriteList.innerHTML = "";
+  if (favorites.length === 0) {
+    const li = document.createElement("li");
 
-    if(favorites.length === 0){
+    li.innerText = "No favorite songs yet.";
 
-        const li = document.createElement("li");
+    favoriteList.appendChild(li);
 
-        li.innerText = "No favorite songs yet.";
+    return;
+  }
 
-        favoriteList.appendChild(li);
-
-        return;
-
+  favorites.forEach(function (song) {
+    if (!song) {
+      return;
     }
 
-    favorites.forEach(function(song){
+    const li = document.createElement("li");
 
-        if(!song){
-            return;
-        }
+    li.innerText = song.title;
 
-        const li = document.createElement("li");
-
-        li.innerText = song.title;
-
-        favoriteList.appendChild(li);
-
-    });
-
+    favoriteList.appendChild(li);
+  });
 }
 
 // ==========================
 // Favorite Button
 // ==========================
 
-favoriteButtons.forEach(function(button){
+favoriteButtons.forEach(function (button) {
+  const id = Number(button.dataset.id);
 
-    const id = Number(button.dataset.id);
+  const icon = button.querySelector("i");
 
-    const icon = button.querySelector("i");
+  if (
+    favorites.some(function (song) {
+      return song.id === id;
+    })
+  ) {
+    button.classList.add("active");
 
-    if(favorites.some(function(song){
+    icon.classList.remove("fa-regular");
 
-        return song.id === id;
+    icon.classList.add("fa-solid");
+  }
 
-    })){
+  button.addEventListener("click", function (event) {
+    event.stopPropagation();
 
-        button.classList.add("active");
-
-        icon.classList.remove("fa-regular");
-
-        icon.classList.add("fa-solid");
-
-    }
-
-    button.addEventListener("click",function(event){
-
-        event.stopPropagation();
-
-        const song = songs.find(function(item){
-
-            return item.id === id;
-
-        });
-
-        const index = favorites.findIndex(function(item){
-
-            return item.id === id;
-
-        });
-
-        if(index === -1){
-
-            favorites.push(song);
-
-            button.classList.add("active");
-
-            icon.classList.remove("fa-regular");
-
-            icon.classList.add("fa-solid");
-
-        }
-
-        else{
-
-            favorites.splice(index,1);
-
-            button.classList.remove("active");
-
-            icon.classList.remove("fa-solid");
-
-            icon.classList.add("fa-regular");
-
-        }
-
-        localStorage.setItem("favorites",JSON.stringify(favorites));
-
-        showFavorites();
-
+    const song = songs.find(function (item) {
+      return item.id === id;
     });
 
+    const index = favorites.findIndex(function (item) {
+      return item.id === id;
+    });
+
+    if (index === -1) {
+      favorites.push(song);
+
+      button.classList.add("active");
+
+      icon.classList.remove("fa-regular");
+
+      icon.classList.add("fa-solid");
+    } else {
+      favorites.splice(index, 1);
+
+      button.classList.remove("active");
+
+      icon.classList.remove("fa-solid");
+
+      icon.classList.add("fa-regular");
+    }
+
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+
+    showFavorites();
+  });
 });
 
 // ==========================
 // Show Recently Played
 // ==========================
 
-function showRecentSongs(){
+function showRecentSongs() {
+  recentList.innerHTML = "";
 
-    recentList.innerHTML = "";
+  if (recentSongs.length === 0) {
+    const li = document.createElement("li");
 
-    if(recentSongs.length === 0){
+    li.innerText = "No recently played songs.";
 
-        const li = document.createElement("li");
+    recentList.appendChild(li);
 
-        li.innerText = "No recently played songs.";
+    return;
+  }
 
-        recentList.appendChild(li);
-
-        return;
-
+  recentSongs.forEach(function (song) {
+    if (!song) {
+      return;
     }
 
-    recentSongs.forEach(function(song){
+    const li = document.createElement("li");
 
-        if(!song){
-            return;
-        }
+    li.innerText = song.title;
 
-        const li = document.createElement("li");
-
-        li.innerText = song.title;
-
-        recentList.appendChild(li);
-
-    });
-
+    recentList.appendChild(li);
+  });
 }
-
 
 // ==========================
 // Update Recently Played
 // ==========================
 
-function addRecentSong(id){
+function addRecentSong(id) {
+  const song = songs.find(function (item) {
+    return item.id === id;
+  });
 
-    const song = songs.find(function(item){
+  if (!song) {
+    return;
+  }
 
-        return item.id === id;
+  recentSongs = recentSongs.filter(function (item) {
+    return item && item.id !== id;
+  });
 
-    });
+  recentSongs.unshift(song);
 
-    if(!song){
-        return;
-    }
+  if (recentSongs.length > 8) {
+    recentSongs.pop();
+  }
 
-    recentSongs = recentSongs.filter(function(item){
+  localStorage.setItem("recentSongs", JSON.stringify(recentSongs));
 
-        return item && item.id !== id;
-
-    });
-
-    recentSongs.unshift(song);
-
-    if(recentSongs.length > 8){
-
-        recentSongs.pop();
-
-    }
-
-    localStorage.setItem("recentSongs",JSON.stringify(recentSongs));
-
-    showRecentSongs();
-
+  showRecentSongs();
 }
 
 // ==========================
 // Show Playlist
 // ==========================
 
-function showPlaylists(){
+function showPlaylists() {
+  playlistList.innerHTML = "";
 
-    playlistList.innerHTML = "";
+  if (playlists.length === 0) {
+    const li = document.createElement("li");
 
-    if(playlists.length === 0){
+    li.innerText = "No playlists created yet.";
 
-        const li = document.createElement("li");
+    playlistList.appendChild(li);
 
-        li.innerText = "No playlists created yet.";
+    return;
+  }
 
-        playlistList.appendChild(li);
+  playlists.forEach(function (item, index) {
+    const li = document.createElement("li");
 
-        return;
+    const playlistSongs = item.songs || (item.song ? [item.song] : []);
 
-    }
+    const songNames = playlistSongs
+      .map(function (song) {
+        return "<li>" + song.title + "</li>";
+      })
+      .join("");
 
-    playlists.forEach(function(item,index){
+    li.innerHTML =
+      '<div class="playlist-item">' +
+      "<h4>" +
+      item.name +
+      " (" +
+      playlistSongs.length +
+      " Songs)</h4>" +
+      '<ul class="playlist-song-list">' +
+      songNames +
+      "</ul>" +
+      '<button class="delete-playlist" data-index="' +
+      index +
+      '">' +
+      '<i class="fa-solid fa-trash"></i> Delete' +
+      "</button>" +
+      "</div>";
 
-        const li = document.createElement("li");
+    playlistList.appendChild(li);
+  });
 
-        const playlistSongs = item.songs || (item.song ? [item.song] : []);
-
-        const songNames = playlistSongs.map(function(song){
-
-    return "<li>" + song.title + "</li>";
-
-}).join("");
-
-li.innerHTML =
-
-'<div class="playlist-item">' +
-
-'<h4>' + item.name + ' (' + playlistSongs.length + ' Songs)</h4>' +
-
-'<ul class="playlist-song-list">' +
-
-songNames +
-
-'</ul>' +
-
-'<button class="delete-playlist" data-index="' + index + '">' +
-
-'<i class="fa-solid fa-trash"></i> Delete' +
-
-'</button>' +
-
-'</div>';
-
-        playlistList.appendChild(li);
-
-    });
-
-    deletePlaylist();
-
+  deletePlaylist();
 }
-
 
 // ==========================
 // Create Playlist
 // ==========================
 
-createPlaylistBtn.addEventListener("click",function(){
+createPlaylistBtn.addEventListener("click", function () {
+  const name = playlistName.value.trim();
 
-    const name = playlistName.value.trim();
+  if (name === "") {
+    alert("Enter Playlist Name");
 
-    if(name === ""){
+    return;
+  }
 
-        alert("Enter Playlist Name");
+  const checkedSongs = document.querySelectorAll(
+    "#songCheckboxList input:checked",
+  );
 
-        return;
+  if (checkedSongs.length === 0) {
+    alert("Select at least one song");
 
-    }
+    return;
+  }
 
-    const checkedSongs = document.querySelectorAll(
-        "#songCheckboxList input:checked"
-    );
+  const selectedSongs = [];
 
-    if(checkedSongs.length === 0){
+  checkedSongs.forEach(function (item) {
+    const id = Number(item.value);
 
-        alert("Select at least one song");
-
-        return;
-
-    }
-
-    const selectedSongs = [];
-
-    checkedSongs.forEach(function(item){
-
-        const id = Number(item.value);
-
-        const song = songs.find(function(songItem){
-
-            return songItem.id === id;
-
-        });
-
-        if(song){
-
-            selectedSongs.push(song);
-
-        }
-
+    const song = songs.find(function (songItem) {
+      return songItem.id === id;
     });
 
-    let existingPlaylist = playlists.find(function(item){
-
-        return item.name.toLowerCase() === name.toLowerCase();
-
-    });
-
-    if(existingPlaylist){
-
-        selectedSongs.forEach(function(song){
-
-            const alreadyExists = existingPlaylist.songs.some(function(item){
-
-                return item.id === song.id;
-
-            });
-
-            if(!alreadyExists){
-
-                existingPlaylist.songs.push(song);
-
-            }
-
-        });
-
-    }else{
-
-        playlists.push({
-
-            name:name,
-
-            songs:selectedSongs
-
-        });
-
+    if (song) {
+      selectedSongs.push(song);
     }
+  });
 
-    localStorage.setItem("playlists",JSON.stringify(playlists));
+  let existingPlaylist = playlists.find(function (item) {
+    return item.name.toLowerCase() === name.toLowerCase();
+  });
 
-    showPlaylists();
+  if (existingPlaylist) {
+    selectedSongs.forEach(function (song) {
+      const alreadyExists = existingPlaylist.songs.some(function (item) {
+        return item.id === song.id;
+      });
 
-    playlistName.value = "";
-
-    document.querySelectorAll(
-        "#songCheckboxList input"
-    ).forEach(function(item){
-
-        item.checked = false;
-
+      if (!alreadyExists) {
+        existingPlaylist.songs.push(song);
+      }
     });
+  } else {
+    playlists.push({
+      name: name,
 
+      songs: selectedSongs,
+    });
+  }
+
+  localStorage.setItem("playlists", JSON.stringify(playlists));
+
+  showPlaylists();
+
+  playlistName.value = "";
+
+  document.querySelectorAll("#songCheckboxList input").forEach(function (item) {
+    item.checked = false;
+  });
 });
 
 //=====================
 // Delete Playlist
 // ==========================
 
-function deletePlaylist(){
+function deletePlaylist() {
+  const deleteButtons = document.querySelectorAll(".delete-playlist");
 
-    const deleteButtons =
-    document.querySelectorAll(".delete-playlist");
+  deleteButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const index = Number(this.dataset.index);
 
-    deleteButtons.forEach(function(button){
+      playlists.splice(index, 1);
 
-        button.addEventListener("click",function(){
+      localStorage.setItem("playlists", JSON.stringify(playlists));
 
-            const index = Number(this.dataset.index);
-
-            playlists.splice(index,1);
-
-            localStorage.setItem(
-                "playlists",
-                JSON.stringify(playlists)
-            );
-
-            showPlaylists();
-
-        });
-
+      showPlaylists();
     });
-
+  });
 }
-
 
 // ==========================
 // Fill Song Select
 // ==========================
 
-songs.forEach(function(song){
+songs.forEach(function (song) {
+  const label = document.createElement("label");
 
-    const label = document.createElement("label");
+  label.className = "song-checkbox-item";
 
-    label.className = "song-checkbox-item";
+  label.innerHTML =
+    '<input type="checkbox" value="' +
+    song.id +
+    '"> ' +
+    song.title +
+    " - " +
+    song.artist;
 
-    label.innerHTML =
-    '<input type="checkbox" value="' + song.id + '"> ' +
-    song.title + " - " + song.artist;
-
-    songCheckboxList.appendChild(label);
-
+  songCheckboxList.appendChild(label);
 });
-
 
 // ==========================
 // First Load
@@ -523,25 +413,18 @@ showRecentSongs();
 
 showPlaylists();
 
-
 // ==========================
 // Custom Dropdown
 // ==========================
 
-dropdownBtn.addEventListener("click",function(event){
+dropdownBtn.addEventListener("click", function (event) {
+  event.stopPropagation();
 
-    event.stopPropagation();
-
-    dropdownContent.classList.toggle("show");
-
+  dropdownContent.classList.toggle("show");
 });
 
-document.addEventListener("click",function(event){
-
-    if(!event.target.closest(".custom-dropdown")){
-
-        dropdownContent.classList.remove("show");
-
-    }
-
+document.addEventListener("click", function (event) {
+  if (!event.target.closest(".custom-dropdown")) {
+    dropdownContent.classList.remove("show");
+  }
 });
